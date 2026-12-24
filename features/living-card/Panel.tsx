@@ -1,5 +1,5 @@
 import { armsFile } from './Arms';
-import { ArmsNote, TreeNote } from './Tree';
+import { ArmsNote, TreeButton } from './Tree';
 import React, { useMemo } from 'react';
 import { CardFamily, CLASS_NAME, DATA, DISTRICTS, districtOf, FAMILY, FIRST_YEAR, FLORENTINE, LAST_YEAR, NODES, PARTIES, Party, PARTY_NAME, PARTY_UNTIL, Segment, Show, stateAt, STEPS, TIE_NAME, TIE_TYPES, Tie, tieActive, tiesDrawn, isLocated } from './model';
 import type { Pick } from './engine';
@@ -69,7 +69,7 @@ const Ties: React.FC<{ f: CardFamily; ties: Tie[]; year: number; onPick: (p: Pic
   })}</ul></>;
 };
 
-const FamilyPage: React.FC<{ f: CardFamily; year: number; arms?: string; onPick: (p: Pick) => void; onYear: (y: number) => void; onStep: (i: number) => void; show: Show; onShow: (s: Show) => void; onTree: (id: string) => void }> = ({ f, year, arms, onTree, onPick, onYear, onStep, show, onShow }) => {
+const FamilyPage: React.FC<{ f: CardFamily; year: number; arms?: string; onPick: (p: Pick) => void; onYear: (y: number) => void; onStep: (i: number) => void; show: Show; onShow: (s: Show) => void }> = ({ f, year, arms, onPick, onYear, onStep, show, onShow }) => {
   const nodes = NODES.filter(n => n.family === f), now = nodes.map(n => ({ n, s: stateAt(n, year) })).filter(q => q.s.present);
   const ties = DATA.relations.filter(t => t.a === f.id || t.b === f.id), people = DATA.people.filter(p => p.family === f.id);
   const scenes = STEPS.map((s, i) => ({ s, i })).filter(q => q.s.event?.families.includes(f.id));
@@ -84,7 +84,6 @@ const FamilyPage: React.FC<{ f: CardFamily; year: number; arms?: string; onPick:
       <ArmsNote id={f.id} />
       <LifeLine rows={rows} year={year} onYear={onYear} />
       <House f={f} onPick={onPick} />
-      <TreeNote id={f.id} onOpen={() => onTree(f.id)} />
       <Ties f={f} ties={ties} year={year} onPick={onPick} />
       {scenes.length > 0 && <><h3>In the chronicle</h3><ul className="lc-scenes">{scenes.map(({ s, i }) => <li key={i}><button className="lc-link" onClick={() => onStep(i)}><b>{s.year}</b> {s.event?.title}</button></li>)}</ul></>}
       {people.length > 0 && <><h3>People</h3><ul className="lc-people">{people.map((p, i) => <li key={i}>{p.text ? <details><summary>{p.name}</summary><p>{p.text} <em>{cite(p.cite)}</em></p></details> : p.name}</li>)}</ul></>}
@@ -127,9 +126,10 @@ export const Panel: React.FC<{ upright: boolean; pick: Pick; year: number; arms:
   return (
     <aside ref={sheet.ref} className={`lc-panel${pick ? ' open' : ''}`} aria-hidden={!pick} inert={!pick}>
       <Parchment seed={21} sides />{sheet.grab}
+      {f && <TreeButton id={f.id} name={f.name} onOpen={() => onTree(f.id)} />}
       <button className="lc-close" onClick={() => onPick(null)} aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5.500c4 4 9 9.500 14 13.500M18.500 5c-4 4.500-9 9-13.500 14" /></svg></button>
       <div className="lc-page" key={!pick ? 'none' : pick.kind === 'family' ? pick.id : pick.kind === 'sesto' ? pick.name : pick.step}>
-        {f && <FamilyPage f={f} year={year} arms={armsFile(f.id)} onTree={onTree} onPick={onPick} onYear={onYear} onStep={onStep} show={show} onShow={onShow} />}
+        {f && <FamilyPage f={f} year={year} arms={armsFile(f.id)} onPick={onPick} onYear={onYear} onStep={onStep} show={show} onShow={onShow} />}
         {pick?.kind === 'event' && <EventPage step={pick.step} onPick={onPick} />}
         {pick?.kind === 'sesto' && <SestoPage s={pick.name} year={year} arms={arms[pick.name]} onPick={onPick} />}
       </div>
