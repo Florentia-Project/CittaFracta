@@ -365,7 +365,7 @@ export class LivingCardEngine {
     });
     cols.forEach(([key, c]) => {
       const n = this.lay?.cols.find(q => q.key === key)?.count ?? 0, wide = c.w > 200; g.globalAlpha = A * c.a; g.fillStyle = PAL.ink;
-      const name = key === 'X' ? (wide ? 'Outside the walls' : 'Outside') : key === 'N' ? 'Not researched yet' : key === 'T' ? 'Neutral' : key === 'G' ? 'Guelphs' : key === 'H' ? 'Ghibellines' : key === 'W' ? (wide ? 'White Guelphs' : 'Whites') : wide ? 'Black Guelphs' : 'Blacks';
+      const name = key === 'X' ? (wide ? 'Outside the walls' : 'Outside') : key === 'N' ? 'No party on record' : key === 'T' ? 'Neutral' : key === 'G' ? 'Guelphs' : key === 'H' ? 'Ghibellines' : key === 'W' ? (wide ? 'White Guelphs' : 'Whites') : wide ? 'Black Guelphs' : 'Blacks';
       let fs = 26; g.font = `${fs}px ${HAND}`; let tw = g.measureText(name).width; while (tw > c.w - 4 && fs > 13) { fs--; g.font = `${fs}px ${HAND}`; tw = g.measureText(name).width; }
       g.fillText(name, c.x + 2, 42); if (n && tw + 32 < c.w) { g.font = `italic 17px ${HAND}`; g.globalAlpha = A * c.a * .75; g.fillText(String(n), c.x + tw + 11, 42); }
       if (key === 'X' || (key === first && !this.cracks.has(key))) return; const x = c.x - 14;
@@ -387,7 +387,7 @@ export class LivingCardEngine {
     const [top, end] = this.wall, W = this.W, first = this.lay?.cols[0]?.key, lay = this.lay as PartyLayout, age = ease(clamp((performance.now() - this.grid.t0) / Math.max(1, this.grid.dur))); this.drawWall(g, 9, top, W - 9, end, A, this.cols.get('X')?.a ?? 0, true);
     g.textBaseline = 'alphabetic';
     cols.forEach(([key, c]) => {
-      const n = lay.cols.find(q => q.key === key)?.count ?? 0, name = { X: 'Outside the walls', N: 'Not researched yet', T: 'Neutral', G: 'Guelphs', H: 'Ghibellines', W: 'White Guelphs', B: 'Black Guelphs' }[key];
+      const n = lay.cols.find(q => q.key === key)?.count ?? 0, name = { X: 'Outside the walls', N: 'No party on record', T: 'Neutral', G: 'Guelphs', H: 'Ghibellines', W: 'White Guelphs', B: 'Black Guelphs' }[key];
       g.globalAlpha = A * c.a; g.fillStyle = PAL.ink; g.font = `25px ${HAND}`; g.fillText(name, c.x + 1, c.y + 29); const w = g.measureText(name).width; if (n) { g.font = `italic 17px ${HAND}`; g.globalAlpha = A * c.a * .75; g.fillText(String(n), c.x + w + 10, c.y + 29); }
       if (key === 'X' || key === first) return; const y = c.y - 10;
       if (key === 'N' || key === 'T') { trace(g, penPath([[20, y], [W - 20, y]], 7, 1.6, 30)); g.strokeStyle = PAL.ink; g.lineWidth = 1; g.globalAlpha = A * c.a * .4; g.stroke(); }

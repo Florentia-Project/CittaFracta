@@ -10,7 +10,7 @@ export const useUpright = (): boolean => {
   useEffect(() => { const f = (): void => set(q.matches); q.addEventListener('change', f); return () => q.removeEventListener('change', f); }, [q]); return on;
 };
 
-const SHORT: Record<ColumnKey, string> = { H: 'Ghibellines', G: 'Guelphs', W: 'Whites', B: 'Blacks', T: 'Neutral', N: 'Not researched', X: 'Outside' };
+const SHORT: Record<ColumnKey, string> = { H: 'Ghibellines', G: 'Guelphs', W: 'Whites', B: 'Blacks', T: 'Neutral', N: 'No record', X: 'Outside' };
 /** The parties of the year, how many families each has, and a way to jump to them. It is also the key to the signs. */
 export const Strip: React.FC<{ year: number; named: string[]; at: ColumnKey | null; onGo: (k: ColumnKey) => void }> = ({ year, named, at, onGo }) => {
   const list = useMemo(() => partyCounts(NODES.map(n => stateAt(n, year))), [year]), box = useRef<HTMLDivElement>(null);

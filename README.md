@@ -38,15 +38,21 @@ Città Fracta follows the families of medieval Florence year by year: which part
 
 This is work in progress. Families, houses and ties are still being added and corrected.
 
-## Sources
+## Sources and credits
 
-**Chronicles and documents:** Dino Compagni, *Cronica*; Giovanni Villani, *Nuova Cronica*, ed. Giuseppe Porta; *Il Libro di Montaperti*, ed. Cesare Paoli (1889); the lists of priors, ed. Sergio Raveggi; the magnate lists of 1293 and 1295, in Gaetano Salvemini, *Magnati e popolani* (1899).
+The full bibliography is on the site: press **Sources**, or any citation in a note. The same list is in `data/sources.json`. In short:
 
-**Studies:** Guido Carocci, Robert Davidsohn, Silvia Diacciati, Enrico Faini, Carol Lansing, John M. Najemy, Claudio Paolini. The exact chapter or page stands in the footnote where it is used.
+**Chronicles and documents.** Dino Compagni, *Cronica*. Giovanni Villani, *Nuova cronica*, ed. Giuseppe Porta. The Cronica fiorentina (ed. Hartwig), Paolino Pieri, Simone della Tosa, Neri degli Strinati and Donato Velluti. *Il Libro di Montaperti*, ed. Cesare Paoli. The lists of priors by Sergio Raveggi. The magnate lists of 1293 and 1295, in Gaetano Salvemini, *Magnati e popolani*. *Le consulte della Repubblica fiorentina*, ed. Alessandro Gherardi.
 
-**Coats of arms and family trees:** the *Digital Sepoltuario*, ed. Anne Leader (University of Virginia, Institute for Advanced Technology in the Humanities), https://sepoltuario.iath.virginia.edu; its descriptions of the arms follow the Raccolta Ceramelli Papiani, Archivio di Stato di Firenze. The shields were drawn for this project. The animals, tree, wheel, keys, pear and swords in them come from WappenWiki through Armoria and keep their licence, CC BY-NC-SA 3.0; see `tools/charges/CREDITS.md`.
+**Studies.** Jacopo Bruttini, Guido Carocci, Robert Davidsohn, Silvia Diacciati, Enrico Faini, Edwin S. Hunt, Carol Lansing, John M. Najemy, Claudio Paolini, Simone Luigi Peruzzi, Sergio Tognetti and Andrea Zorzi.
 
-**Maps:** Stefano Buonsignori, 1584, georeferenced by Colin Rose, image Harvard Map Library. Satellite image: Esri World Imagery. Several coordinates: © OpenStreetMap contributors.
+**Family trees and coats of arms.** *Digital Sepoltuario*, ed. Anne Leader, Institute for Advanced Technology in the Humanities, University of Virginia, https://sepoltuario.iath.virginia.edu. Its descriptions of the arms follow the Raccolta Ceramelli Papiani, Archivio di Stato di Firenze. The shields were drawn for this project. The animals, tree, wheel, keys, pear and swords inside them come from WappenWiki through Armoria and keep their licence, CC BY-NC-SA 3.0. See `tools/charges/CREDITS.md`.
+
+**Maps.** Stefano Buonsignori, 1584: image Harvard Map Collection, placed on the modern map by Colin Rose. Satellite image: Esri World Imagery. Coordinates: Google Maps and © OpenStreetMap contributors.
+
+**Letters and pictures.** Fondamento by Astigmatic and IM Fell Great Primer by Igino Marini, both under the SIL Open Font License. The dragon and the lion were made for the project with Google Gemini.
+
+Wikipedia and pages on single buildings were used for some houses. Each is named in the footnote of the house.
 
 ## What is in this repository
 
@@ -58,11 +64,13 @@ features/living-card/            the scroll itself
   Phone.tsx, Filters.tsx, Search.tsx, Scroll.tsx, Bits.tsx
   engine.ts, layout.ts, ink.ts   drawing and movement
   Tree.tsx, Arms.tsx             family trees and coats of arms
+  Sources.tsx                    the bibliography, and the links from each citation
   model.ts                       reads the data and answers questions about it
   art/                           parchment, creatures, the 1584 map
   arms/families/, arms/sesti/    one editable SVG file for each coat of arms
 data/research.json               the published data: families, parties, events, ties, people
 data/trees.json                  the family trees up to about 1343
+data/sources.json                the bibliography and the credits
 data/arms.json                   the written description (blazon) of each coat of arms
 data/districts.ts                the outlines of the districts
 tools/draw-arms.ts               draws the SVG shields from their descriptions

@@ -30,7 +30,7 @@ export const LAST_YEAR = 1343;
 export const PARTY_UNTIL = 1312;
 
 export const PARTY_NAME: Record<Party, string> = {
-  G: 'Guelph', H: 'Ghibelline', W: 'White Guelph', B: 'Black Guelph', T: 'Neutral', N: 'Party not researched yet',
+  G: 'Guelph', H: 'Ghibelline', W: 'White Guelph', B: 'Black Guelph', T: 'Neutral', N: 'No party on record',
 };
 export const CLASS_NAME = ['Grandi', 'Popolo grasso', 'Popolo'] as const;
 export const TIE_NAME: Record<TieType, string> = {
@@ -74,14 +74,12 @@ export const stateAt = (n: CardNode, year: number): NodeState => {
   const history = n.branch ? n.branch.history : n.family.history;
   const seg = segmentAt(history, year);
   let party: Party = seg ? seg.p : 'N';
-  let exiled = !!seg?.x;
+  const exiled = !!seg?.x;
   if (seg && exiled && party === 'N') {
     // the data say "None" for a family once it is driven out: keep the party it was driven out for
     const before = history.filter(h => h.a < seg.a && h.p !== 'N').sort((a, b) => b.a - a.a)[0];
     if (before) party = before.p;
   }
-  // After Montaperti the Guelphs leave the city; they return after Benevento
-  if (party === 'G' && year >= 1260 && year < 1266) exiled = true;
   return { present: year >= n.from && year < n.until, party, exiled, inferred: !seg || seg.i || year > PARTY_UNTIL, magnate: n.family.magnate && year >= 1293, seg };
 };
 

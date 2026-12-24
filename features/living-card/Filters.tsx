@@ -5,19 +5,19 @@ import { Sign, Tick, TieSample, Words } from './Bits';
 import { Parchment } from './Scroll';
 import { useSheet } from './Phone';
 
-const NAME: Record<Party, string> = { H: 'Ghibellines', G: 'Guelphs', W: 'Whites', B: 'Blacks', T: 'Neutral', N: 'Not researched' };
+const NAME: Record<Party, string> = { H: 'Ghibellines', G: 'Guelphs', W: 'Whites', B: 'Blacks', T: 'Neutral', N: 'No party on record' };
 const HAS_NEUTRAL = NODES.some(n => [...n.family.history, ...(n.branch?.history ?? [])].some(h => h.p === 'T'));
 /** How many things the reader has changed, so the word "Filters" can say so. */
 export const changes = (s: Show): number => (Object.keys(SHOW_DEFAULT) as (keyof Show)[]).filter(k => JSON.stringify([s[k]].flat().sort()) !== JSON.stringify([SHOW_DEFAULT[k]].flat().sort())).length;
 
-export const Filters: React.FC<{ upright: boolean; open: boolean; view: View; show: Show; onShow: (s: Show) => void; onClose: () => void }> = ({ upright, open, view, show, onShow, onClose }) => {
+export const Filters: React.FC<{ upright: boolean; open: boolean; view: View; show: Show; onShow: (s: Show) => void; onClose: () => void; onSources: () => void }> = ({ upright, open, view, show, onShow, onClose, onSources }) => {
   const set = (p: Partial<Show>): void => onShow({ ...show, ...p }), flip = <T,>(list: T[], v: T): T[] => (list.includes(v) ? list.filter(q => q !== v) : [...list, v]), city = view === 'city', sheet = useSheet(upright, open, onClose, view);
   const Check: React.FC<{ on: boolean; onClick: () => void; children: React.ReactNode }> = ({ on, onClick, children }) => <button className="cf-check" aria-pressed={on} onClick={onClick}><Tick on={on} />{children}</button>;
   return (
     <aside ref={sheet.ref} className={`cf-filters${open ? ' open' : ''}`} aria-label="Filters" aria-hidden={!open} inert={!open}><Parchment seed={33} sides />{sheet.grab}
       <button className="lc-close" onClick={onClose} aria-label="Close filters"><svg viewBox="0 0 24 24"><path d="M5 5.500c4 4 9 9.500 14 13.500M18.500 5c-4 4.500-9 9-13.500 14" /></svg></button>
       <div className="cf-list">
-        <div className="cf-quick"><button className="lc-link" onClick={() => onShow({ ...SHOW_CLEAR, kept: show.kept, ties: show.ties, tieTypes: show.tieTypes })}>Clear the page</button><button className="lc-link" onClick={() => onShow(SHOW_DEFAULT)}>Start again</button></div>
+        <div className="cf-quick"><button className="lc-link" onClick={() => onShow({ ...SHOW_CLEAR, kept: show.kept, ties: show.ties, tieTypes: show.tieTypes })}>Clear the page</button><button className="lc-link" onClick={() => onShow(SHOW_DEFAULT)}>Start again</button>{upright && <button className="lc-link" onClick={onSources}>Sources</button>}</div>
         {city && <section><h3>The city</h3>
           <Words label="Divisions" value={show.division} options={[['sesti', 'Sesti'], ['quarters', 'Quarters'], ['none', 'None']]} onChange={division => set({ division, districtNames: division === 'none' ? show.districtNames : true })} />
           {show.division === 'quarters' && <p className="note">The quarters replaced the sesti in 1343.</p>}

@@ -17,12 +17,12 @@ import type { ColumnKey } from './layout';
 import dragon from './art/dragon.webp'; import lion from './art/lion.webp';
 import borgo from './arms/sesti/borgo.svg'; import duomo from './arms/sesti/duomo.svg'; import oltrarno from './arms/sesti/oltrarno.svg'; import piero from './arms/sesti/porta_piero.svg'; import pancrazio from './arms/sesti/san_pancrazio.svg'; import scheraggio from './arms/sesti/san_piero.svg';
 import { TREES, TreePage } from './Tree';
+import { Cite, OpenSources, SourcesPage } from './Sources';
 
 const SESTO_ARMS = { Borgo: borgo, 'Porta del Duomo': duomo, Oltrarno: oltrarno, 'Porta San Piero': piero, 'Porta San Pancrazio': pancrazio, 'San Piero Scheraggio': scheraggio };
 const ARMS: Record<string, string> = SESTO_ARMS;
 const NOBODY: string[] = [];
 const START = STEPS.findIndex(s => s.year === 1216);
-const cite = (s: string): string => s.replace(/Compagni 19\d\d/g, 'Compagni').replace(/Villani 2007/g, 'Villani');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Whose maps these are. On a phone the names wait behind one word. */
@@ -33,7 +33,7 @@ export const LivingCard: React.FC = () => {
   const [step, setStep] = useState(START), [view, setView] = useState<View>('parties'), [pick, setPick] = useState<Pick>(null), [playing, setPlaying] = useState(false);
   const [base, setBase] = useState<Base>('old'), [curtain, setCurtain] = useState(.5), [open, setOpen] = useState(calm), [touched, setTouched] = useState(false);
   const [show, setShow] = useState<Show>(SHOW_DEFAULT), [filters, setFilters] = useState(false), [seek, setSeek] = useState(false), [back, setBack] = useState(false), [walking, setWalking] = useState(false);
-  const cur = STEPS[step], prev = useRef(step), upright = useUpright(), [part, setPart] = useState<ColumnKey | null>(null), [tree, setTree] = useState<string | null>(null), shut = useCallback(() => setTree(null), []);
+  const cur = STEPS[step], prev = useRef(step), upright = useUpright(), [part, setPart] = useState<ColumnKey | null>(null), [tree, setTree] = useState<string | null>(null), shut = useCallback(() => setTree(null), []), [source, setSource] = useState<string | null>(null), closeBook = useCallback(() => setSource(null), []);
 
   useEffect(() => {
     if (!host.current) return; let gone = false; const el = host.current;
@@ -70,17 +70,18 @@ export const LivingCard: React.FC = () => {
     };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, [go, scene, play]);
+  const openBook = useCallback((id: string) => { setPlaying(false); setSource(id); }, []);
   const toYear = useCallback((y: number) => { setPlaying(false); setStep(Math.max(0, STEPS.findIndex(s => s.year === y))); }, []);
   const reroll = (): void => { setPick(null); setPlaying(false); if (calm) return; setOpen(false); setTimeout(() => { setOpen(true); engine.current?.rewrite(); }, 2100); };
   const ticks = useMemo(() => STEPS.map((s, i) => ({ i, y: s.year, ev: !!s.event, first: i === 0 || STEPS[i - 1].year !== s.year })), []), pct = (i: number): number => i / (STEPS.length - 1) * 100;
 
   return (
-    <div className={`cf${open ? ' open' : ''}${upright ? ' upright' : ''}${seek ? ' seeking' : ''}${pick ? ' noted' : ''}${filters ? ' drawn' : ''}`}>
+    <OpenSources.Provider value={openBook}><div className={`cf${open ? ' open' : ''}${upright ? ' upright' : ''}${seek ? ' seeking' : ''}${pick ? ' noted' : ''}${filters ? ' drawn' : ''}`}>
       <div className="cf-sheet"><Parchment seed={11} />
         <header className="cf-top">
           <h1><button onClick={reroll} title="Roll up the scroll and open it again">Città Fracta</button></h1>
           <Words<View> big label="View" value={view} options={[['parties', 'The families'], ['city', 'The city']]} onChange={v => { setTouched(true); setView(v); }} />
-          <div className="cf-right"><button className="cf-filterbtn" aria-expanded={filters} onClick={() => { setTouched(true); if (upright) setPick(null); setFilters(f => !f); }}>Filters{changes(show) > 0 && <small> {changes(show)}</small>}</button><Search open={seek} onOpen={setSeek} onFind={f => { setTouched(true); setPick({ kind: 'family', id: f.id }); }} /></div>
+          <div className="cf-right">{!upright && <button className="cf-filterbtn cf-bookbtn" onClick={() => openBook('')}>Sources</button>}<button className="cf-filterbtn" aria-expanded={filters} onClick={() => { setTouched(true); if (upright) setPick(null); setFilters(f => !f); }}>Filters{changes(show) > 0 && <small> {changes(show)}</small>}</button><Search open={seek} onOpen={setSeek} onFind={f => { setTouched(true); setPick({ kind: 'family', id: f.id }); }} /></div>
         </header>
 
         {upright && view === 'parties' && <Strip year={cur.year} named={cur.event?.families ?? NOBODY} at={part} onGo={k => { setPick(null); engine.current?.goTo(k); }} />}
@@ -101,11 +102,11 @@ export const LivingCard: React.FC = () => {
             <button className="p" onClick={play} aria-label={playing ? 'Pause' : 'Play'}><svg viewBox="0 0 48 48"><path className="ring" d="M24 3.500c12 0 20.500 8.800 20.500 20.300S36 44.600 24.300 44.600 3.400 36 3.500 24.200 12 3.700 25.500 3.800" />{playing ? <path className="f" d="M16.500 14l5 .3-.2 19.600-5-.2zM27 14.200l5-.3.2 19.900-5 .1z" /> : <path className="f" d="M18.300 13.400c5.500 3 11 6.600 16 10.500-5 4-10.500 7.500-16.200 10.700.5-7 .6-14 .2-21.200z" />}</svg></button>
             <button onClick={() => scene(1)} aria-label="Next event"><svg viewBox="0 0 24 24"><path d="M8.500 4.500c3 2.300 6 5 8 7.500-2 2.600-5 5.300-8 7.500" /></svg></button>
           </div>
-          <div className="cf-scene" key={cur.event ? step : 'quiet'}>{cur.event ? <><h2><button onClick={() => { setTouched(true); setPick({ kind: 'event', step }); }}>{cur.event.title}</button> <em>{cite(cur.event.cite)}</em></h2><p>{cur.event.text}</p></> : <p className="quiet">The sources record nothing for this year.</p>}
+          <div className="cf-scene" key={cur.event ? step : 'quiet'}>{cur.event ? <><h2><button onClick={() => { setTouched(true); setPick({ kind: 'event', step }); }}>{cur.event.title}</button> <em><Cite s={cur.event.cite} /></em></h2><p>{cur.event.text}</p></> : <p className="quiet">The sources record nothing for this year.</p>}
             {!touched && <p className="cf-hint">Press play, or walk the dragon along the years. Touch any name to read about it.</p>}</div>
           <ul className="cf-key">{view === 'parties'
-            ? <><li><Sign p="H" />Cited</li><li><Sign p="H" inferred />Inferred</li><li><Sign p="H" exiled />Driven out</li><li><Sign p="H" magnate />Magnate</li><li><Sign p="N" />Not researched yet</li><li><i className="cf-under">Abc</i>Named in this event</li></>
-            : <><li><Sign p="H" />Ghibelline</li><li><Sign p="G" />Guelph</li><li><Sign p="W" />White</li><li><Sign p="B" />Black</li><li><Sign p="N" />Not researched yet</li><li><i className="cf-under">Abc</i>Named in this event</li></>}</ul>
+            ? <><li><Sign p="H" />Cited</li><li><Sign p="H" inferred />Inferred</li><li><Sign p="H" exiled />Driven out</li><li><Sign p="H" magnate />Magnate</li><li><Sign p="N" />No party on record</li><li><i className="cf-under">Abc</i>Named in this event</li></>
+            : <><li><Sign p="H" />Ghibelline</li><li><Sign p="G" />Guelph</li><li><Sign p="W" />White</li><li><Sign p="B" />Black</li><li><Sign p="N" />No party on record</li><li><i className="cf-under">Abc</i>Named in this event</li></>}</ul>
           <img className="cf-lion" src={lion} alt="" />
           {upright ? <Tape step={step} back={back} walking={walking || playing} dragon={dragon} onStep={i => { setPlaying(false); setTouched(true); setStep(i); }} onKey={e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); go(d); } }} /> : <div className="cf-rule">
             <svg preserveAspectRatio="none" viewBox="0 0 1000 14" aria-hidden="true"><path d="M0 3.500C120 2.600 260 4.300 420 3.300S760 4.100 1000 3.200" className="b" />{ticks.map(t => <path key={t.i} d={`M${pct(t.i) * 10} 3V${t.ev ? 12 : t.y % 10 === 0 ? 8 : 5.5}`} className={t.ev ? 'e' : 't'} />)}</svg>
@@ -114,15 +115,16 @@ export const LivingCard: React.FC = () => {
             <input type="range" min={0} max={STEPS.length - 1} value={step} aria-label="Year" aria-valuetext={`${cur.year}${cur.event ? ': ' + cur.event.title : ''}`} onChange={e => { setPlaying(false); setTouched(true); setStep(Number(e.target.value)); }} />
           </div>}
         </footer>
-        <Filters upright={upright} open={filters} view={view} show={show} onShow={setShow} onClose={() => setFilters(false)} />
+        <Filters upright={upright} open={filters} view={view} show={show} onShow={setShow} onClose={() => setFilters(false)} onSources={() => { setFilters(false); openBook(''); }} />
         <Panel upright={upright} show={show} onShow={setShow} pick={pick} year={cur.year} arms={ARMS} onTree={id => { setPlaying(false); setTree(id); }} onPick={setPick} onYear={toYear} onStep={i => { setPlaying(false); setStep(i); }} />
         {tree && TREES[tree] && <TreePage id={tree} year={cur.year} upright={upright} onClose={shut} onPick={setPick} />}
+        {source !== null && <SourcesPage at={source} onClose={closeBook} />}
       </div>
       <Roll side="l" turn={step} /><Roll side="r" turn={step} />
       <div className="cf-ribbon" aria-hidden="true" />
       <div className="cf-candle" ref={light} aria-hidden="true" />
       
       <span className="sr" aria-live="polite">{pick?.kind === 'family' ? FAMILY.get(pick.id)?.name : pick?.kind === 'sesto' ? pick.name : ''}</span>
-    </div>
+    </div></OpenSources.Provider>
   );
 };

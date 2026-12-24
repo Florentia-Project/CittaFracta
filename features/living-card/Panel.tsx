@@ -6,25 +6,16 @@ import type { Pick } from './engine';
 import { Sign, Tick } from './Bits';
 import { Parchment } from './Scroll';
 import { useSheet } from './Phone';
+import { Cite, FullTitles, worksIn } from './Sources';
 
 const years = (h: Segment): string => (h.b > LAST_YEAR ? `from ${h.a}` : h.a === h.b ? `${h.a}` : `${h.a}–${h.b}`);
-const cite = (s: string): string => s.replace(/Compagni 19\d\d, /g, 'Compagni ').replace('Compagni 1986; general', 'Compagni, general reading').replace(/Villani 2007, /g, 'Villani ').replace('Villani 2007; general', 'Villani, general reading');
 
 const FamilySigns: React.FC<{ f: CardFamily; year: number }> = ({ f, year }) => <>{NODES.filter(n => n.family === f).map(n => ({ n, s: stateAt(n, year) })).filter(q => q.s.present).slice(0, 2).map(({ n, s }) => <Sign key={n.key} p={s.party} exiled={s.exiled} inferred={s.inferred} magnate={s.magnate} size={18} />)}</>;
 
 /** Where the shorthand in the notes leads. */
-const WORKS: [RegExp, string, string?][] = [
-  [/Carocci/, 'Guido Carocci, Il centro di Firenze nel 1427 (1889)', 'https://it.wikisource.org/wiki/Studi_storici_sul_centro_di_Firenze/Il_centro_di_Firenze_nel_1427'],
-  [/Faini/, 'Enrico Faini, Uomini e famiglie nella Firenze consolare (2009)', 'https://www.storiadifirenze.org/pdf_ex_eprints/11-Faini.pdf'],
-  [/Repertorio/, 'Claudio Paolini, Repertorio delle architetture civili di Firenze', 'http://www.palazzospinelli.org/architetture/'],
-  [/Compagni/, 'Dino Compagni, Cronica'], [/Villani/, 'Giovanni Villani, Nuova Cronica, ed. Giuseppe Porta'],
-  [/Montaperti/, 'Il Libro di Montaperti, ed. Cesare Paoli (1889)'],
-  [/Raveggi|[Pp]rior/, 'The lists of priors, 1282–1343, ed. Sergio Raveggi'], [/magnate list/i, 'Magnate lists of 1293 and 1295, in Gaetano Salvemini, Magnati e popolani (1899)'],
-  [/Davidsohn/, 'Robert Davidsohn, Storia di Firenze'], [/Lansing/, 'Carol Lansing, The Florentine Magnates (1991)'], [/Diacciati/, 'Silvia Diacciati, Consiglieri e consigli (2008)'], [/Velluti/, 'Donato Velluti, Memoirs'], [/Consulte/, 'Le Consulte della Repubblica fiorentina, 1280–1298'],
-];
 const Mark: React.FC<{ n: number }> = ({ n }) => <sup><a href={`#fn${n}`} aria-label={`Footnote ${n}`} onClick={e => { e.preventDefault(); document.getElementById(`fn${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}>{n}</a></sup>;
 const House: React.FC<{ f: CardFamily; onPick: (p: Pick) => void }> = ({ f, onPick }) => {
-  const k = f.foot, named = `${k.place} ${k.district}`, works = WORKS.filter(([r]) => r.test(named)), located = isLocated(f);
+  const k = f.foot, named = `${k.place} ${k.district}`, works = worksIn(`${named} ${isLocated(f) ? k.coord : ''}`), located = isLocated(f);
   return (
     <>
       <h3>House</h3>
@@ -34,7 +25,7 @@ const House: React.FC<{ f: CardFamily; onPick: (p: Pick) => void }> = ({ f, onPi
         {(k.district || !k.place) && f.sesto && <li id="fn2" value={2}>For the sesto: {k.district || 'no source entered'}.</li>}
         {located && <li id="fn3" value={3}>The pin: {f.precision === 'exact' ? 'exact building' : 'approximate, not a known building'}. Coordinates from {k.coord || 'the project notes'}.</li>}
       </ol>
-      {works.length > 0 && <details className="lc-works"><summary>Full titles</summary><ul>{works.map(([, t, u]) => <li key={t}>{u ? <a href={u} target="_blank" rel="noreferrer">{t}</a> : t}</li>)}</ul></details>}
+      <FullTitles works={works} />
     </>
   );
 };
@@ -65,7 +56,7 @@ const Ties: React.FC<{ f: CardFamily; ties: Tie[]; year: number; onPick: (p: Pic
     const o = FAMILY.get(id), own = id === f.id;
     return <li key={id}>{o && !o.external && !own ? <button className="lc-link" onClick={() => onPick({ kind: 'family', id })}>{o.name}</button> : <b className="lc-off">{own ? 'Within the house' : o?.name ?? list[0].bn ?? id}</b>}
       <ul>{list.map((t, i) => <li key={i} className={tieActive(t, year) ? '' : 'later'}><details><summary>{TIE_NAME[t.type]}{t.what && t.what !== t.type && t.what !== 'kinship' ? `: ${t.what}` : ''}{when(t) && `, ${when(t)}`}{t.doubt ? ' (doubtful, not drawn)' : ''}</summary>
-        {t.doubt && <p>{t.doubt}</p>}{t.quote && <p className="lc-quote">“{t.quote}”</p>}{!t.doubt && t.text && <p>{t.text}</p>}<p><em>{cite(t.cite)}</em></p></details></li>)}</ul></li>;
+        {t.doubt && <p>{t.doubt}</p>}{t.quote && <p className="lc-quote">“{t.quote}”</p>}{!t.doubt && t.text && <p>{t.text}</p>}<p><em><Cite s={t.cite} /></em></p></details></li>)}</ul></li>;
   })}</ul></>;
 };
 
@@ -80,13 +71,13 @@ const FamilyPage: React.FC<{ f: CardFamily; year: number; arms?: string; onPick:
       <button className="cf-check keep" aria-pressed={show.kept.includes(f.id)} onClick={() => onShow({ ...show, kept: show.kept.includes(f.id) ? show.kept.filter(i => i !== f.id) : [...show.kept, f.id] })}><Tick on={show.kept.includes(f.id)} />Keep this family’s ties on the page</button>
       <ul className="lc-state">{now.map(({ n, s }) => (
         <li key={n.key}><Sign p={s.party} exiled={s.exiled} inferred={s.inferred} magnate={s.magnate} size={24} />
-          <span>{n.branch ? <b>{n.branch.full}: </b> : null}{PARTY_NAME[s.party]}{s.party === 'N' ? '.' : `${s.exiled ? ', outside the walls' : ''} in ${year}.`} <em>{s.party === 'N' ? 'It is still to be studied, so this does not mean neutral.' : year > PARTY_UNTIL ? `Last party known, carried on. The party records stop at ${PARTY_UNTIL}.` : s.inferred ? 'Inferred, not cited' : cite(s.seg?.s ?? '')}</em></span></li>))}</ul>
+          <span>{n.branch ? <b>{n.branch.full}: </b> : null}{PARTY_NAME[s.party]}{s.party === 'N' ? '.' : `${s.exiled ? ', outside the walls' : ''} in ${year}.`} <em>{s.party === 'N' ? 'The chronicles read so far do not name its party in this year. That does not mean it was neutral.' : year > PARTY_UNTIL ? <>Last party known, carried on: <Cite s={s.seg?.s ?? ''} />. The party records stop at {PARTY_UNTIL}.</> : <>{s.inferred && 'Inferred. '}<Cite s={s.seg?.s ?? ''} /></>}</em></span></li>))}</ul>
       <ArmsNote id={f.id} />
       <LifeLine rows={rows} year={year} onYear={onYear} />
       <House f={f} onPick={onPick} />
       <Ties f={f} ties={ties} year={year} onPick={onPick} />
       {scenes.length > 0 && <><h3>In the chronicle</h3><ul className="lc-scenes">{scenes.map(({ s, i }) => <li key={i}><button className="lc-link" onClick={() => onStep(i)}><b>{s.year}</b> {s.event?.title}</button></li>)}</ul></>}
-      {people.length > 0 && <><h3>People</h3><ul className="lc-people">{people.map((p, i) => <li key={i}>{p.text ? <details><summary>{p.name}</summary><p>{p.text} <em>{cite(p.cite)}</em></p></details> : p.name}</li>)}</ul></>}
+      {people.length > 0 && <><h3>People</h3><ul className="lc-people">{people.map((p, i) => <li key={i}>{p.text ? <details><summary>{p.name}</summary><p>{p.text} <em><Cite s={p.cite} /></em></p></details> : p.name}</li>)}</ul></>}
     </>
   );
 };
@@ -113,7 +104,7 @@ const EventPage: React.FC<{ step: number; onPick: (p: Pick) => void }> = ({ step
   const local = event.families.map(i => FAMILY.get(i)).filter((f): f is CardFamily => !!f);
   return (
     <>
-      <div className="lc-head"><div><h2>{event.title}</h2><p>{year}. {cite(event.cite)}</p></div></div>
+      <div className="lc-head"><div><h2>{event.title}</h2><p>{year}. <Cite s={event.cite} /></p></div></div>
       <p className="lc-body">{event.text}</p>
       {event.quote && <blockquote lang="it">{event.quote}</blockquote>}
       {local.length > 0 && <><h3>Families in this scene</h3><ul className="lc-list">{local.map(f => { return <li key={f.id}>{f.external ? <span>{f.name}</span> : <button className="lc-link" onClick={() => onPick({ kind: 'family', id: f.id })}><FamilySigns f={f} year={year} />{f.name}</button>}</li>; })}</ul></>}
