@@ -15,6 +15,7 @@ Città Fracta follows the families of medieval Florence year by year: which part
 
 - **Move through time** with the arrows, the play button or the year line at the bottom.
 - **Press a family** to read its note: its party over the years, its house, its people, its ties, and the footnotes for each.
+- **See its coat of arms and open its family tree** from the same note. In the tree, press a person for his or her years, offices and marriage.
 - **Press a sesto** (one of the six districts) to see who lived there and how the district was tied to the others.
 - **Filter** by party, class or kind of tie, and search for a family by name.
 
@@ -43,6 +44,8 @@ This is work in progress. Families, houses and ties are still being added and co
 
 **Studies:** Guido Carocci, Robert Davidsohn, Silvia Diacciati, Enrico Faini, Carol Lansing, John M. Najemy, Claudio Paolini. The exact chapter or page stands in the footnote where it is used.
 
+**Coats of arms and family trees:** the *Digital Sepoltuario*, ed. Anne Leader (University of Virginia, Institute for Advanced Technology in the Humanities), https://sepoltuario.iath.virginia.edu; its descriptions of the arms follow the Raccolta Ceramelli Papiani, Archivio di Stato di Firenze. The shields were drawn for this project. The animals, tree, wheel, keys, pear and swords in them come from WappenWiki through Armoria and keep their licence, CC BY-NC-SA 3.0; see `tools/charges/CREDITS.md`.
+
 **Maps:** Stefano Buonsignori, 1584, georeferenced by Colin Rose, image Harvard Map Library. Satellite image: Esri World Imagery. Several coordinates: © OpenStreetMap contributors.
 
 ## What is in this repository
@@ -54,15 +57,24 @@ features/living-card/            the scroll itself
   Panel.tsx                      the notes on a family, a sesto or an event
   Phone.tsx, Filters.tsx, Search.tsx, Scroll.tsx, Bits.tsx
   engine.ts, layout.ts, ink.ts   drawing and movement
+  Tree.tsx, Arms.tsx             family trees and coats of arms
   model.ts                       reads the data and answers questions about it
-  art/, arms/                    parchment, creatures, the 1584 map, arms of the districts
+  art/                           parchment, creatures, the 1584 map
+  arms/families/, arms/sesti/    one editable SVG file for each coat of arms
 data/research.json               the published data: families, parties, events, ties, people
+data/trees.json                  the family trees up to about 1343
+data/arms.json                   the written description (blazon) of each coat of arms
 data/districts.ts                the outlines of the districts
+tools/draw-arms.ts               draws the SVG shields from their descriptions
 tests/                           checks run on every change
 .github/workflows/               tests, and publishing to the website
 ```
 
 `data/research.json` holds only what the site shows. The research files and working notes behind it are not part of this repository.
+
+## Change a coat of arms
+
+Open the family's file in `features/living-card/arms/families/`, for example `donati.svg`, in Illustrator, Inkscape or any program that edits SVG. The layers have names. Save it under the same name and the site shows the new version. The drawing tool never replaces an existing file unless it is told to.
 
 ## Run it on your own computer
 

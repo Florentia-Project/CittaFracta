@@ -15,11 +15,11 @@ import { Strip, Tape, useUpright } from './Phone';
 import { Search } from './Search';
 import type { ColumnKey } from './layout';
 import dragon from './art/dragon.webp'; import lion from './art/lion.webp';
-import abati from './arms/abati.webp'; import adimari from './arms/adimari.webp'; import alberti from './arms/alberti.webp'; import altoviti from './arms/altoviti.webp';
-import borgo from './arms/borgo.webp'; import duomo from './arms/duomo.webp'; import oltrarno from './arms/oltrarno.webp'; import piero from './arms/porta_piero.webp'; import pancrazio from './arms/san_pancrazio.webp'; import scheraggio from './arms/san_piero.webp';
+import borgo from './arms/sesti/borgo.svg'; import duomo from './arms/sesti/duomo.svg'; import oltrarno from './arms/sesti/oltrarno.svg'; import piero from './arms/sesti/porta_piero.svg'; import pancrazio from './arms/sesti/san_pancrazio.svg'; import scheraggio from './arms/sesti/san_piero.svg';
+import { TREES, TreePage } from './Tree';
 
 const SESTO_ARMS = { Borgo: borgo, 'Porta del Duomo': duomo, Oltrarno: oltrarno, 'Porta San Piero': piero, 'Porta San Pancrazio': pancrazio, 'San Piero Scheraggio': scheraggio };
-const ARMS: Record<string, string> = { abati, adimari, alberti, altoviti, ...SESTO_ARMS };
+const ARMS: Record<string, string> = SESTO_ARMS;
 const NOBODY: string[] = [];
 const START = STEPS.findIndex(s => s.year === 1216);
 const cite = (s: string): string => s.replace(/Compagni 19\d\d/g, 'Compagni').replace(/Villani 2007/g, 'Villani');
@@ -33,7 +33,7 @@ export const LivingCard: React.FC = () => {
   const [step, setStep] = useState(START), [view, setView] = useState<View>('parties'), [pick, setPick] = useState<Pick>(null), [playing, setPlaying] = useState(false);
   const [base, setBase] = useState<Base>('old'), [curtain, setCurtain] = useState(.5), [open, setOpen] = useState(calm), [touched, setTouched] = useState(false);
   const [show, setShow] = useState<Show>(SHOW_DEFAULT), [filters, setFilters] = useState(false), [seek, setSeek] = useState(false), [back, setBack] = useState(false), [walking, setWalking] = useState(false);
-  const cur = STEPS[step], prev = useRef(step), upright = useUpright(), [part, setPart] = useState<ColumnKey | null>(null);
+  const cur = STEPS[step], prev = useRef(step), upright = useUpright(), [part, setPart] = useState<ColumnKey | null>(null), [tree, setTree] = useState<string | null>(null), shut = useCallback(() => setTree(null), []);
 
   useEffect(() => {
     if (!host.current) return; let gone = false; const el = host.current;
@@ -115,7 +115,8 @@ export const LivingCard: React.FC = () => {
           </div>}
         </footer>
         <Filters upright={upright} open={filters} view={view} show={show} onShow={setShow} onClose={() => setFilters(false)} />
-        <Panel upright={upright} show={show} onShow={setShow} pick={pick} year={cur.year} arms={ARMS} onPick={setPick} onYear={toYear} onStep={i => { setPlaying(false); setStep(i); }} />
+        <Panel upright={upright} show={show} onShow={setShow} pick={pick} year={cur.year} arms={ARMS} onTree={id => { setPlaying(false); setTree(id); }} onPick={setPick} onYear={toYear} onStep={i => { setPlaying(false); setStep(i); }} />
+        {tree && TREES[tree] && <TreePage id={tree} year={cur.year} upright={upright} onClose={shut} onPick={setPick} />}
       </div>
       <Roll side="l" turn={step} /><Roll side="r" turn={step} />
       <div className="cf-ribbon" aria-hidden="true" />

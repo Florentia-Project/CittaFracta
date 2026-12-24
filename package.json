@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "playwright test"
+    "test": "playwright test",
+    "arms": "npx tsx tools/draw-arms.ts"
   },
   "dependencies": {
     "@fontsource/fondamento": "^5.3.1",

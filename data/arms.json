@@ -1,0 +1,564 @@
+{
+ "abati": {
+  "name": "Abati",
+  "blazon": "D'azzurro, al palo d'argento",
+  "ceramelli": "2",
+  "group": 526,
+  "draw": "f:b;pale:a"
+ },
+ "acciaiuoli": {
+  "name": "Acciaiuoli",
+  "blazon": "D'argento, al leone d'azzurro, lampassato e armato di rosso",
+  "ceramelli": "7",
+  "group": 187,
+  "draw": "f:a;c:lionRampant:b:50,53,112"
+ },
+ "adimari": {
+  "name": "Adimari",
+  "blazon": "Troncato d'oro e d'azzurro",
+  "ceramelli": "20",
+  "group": 527,
+  "draw": "fess2:o,b"
+ },
+ "aguglione": {
+  "name": "Aguglione",
+  "blazon": "D'azzurro, al monte di sei cime di rosso, sormontato da una stella a otto punte d'oro",
+  "ceramelli": "622",
+  "group": 768,
+  "draw": "f:b;c:mount:r:50,74,52;c:mullet8:o:50,26,30"
+ },
+ "agli": {
+  "name": "Agli",
+  "blazon": "D'oro, al leone di rosso; con la bordura d'azzurro caricata di una corda d'agli d'argento",
+  "ceramelli": "26",
+  "group": 517,
+  "draw": "f:o;c:lionRampant:r:50,54,88;bord:b;garlic"
+ },
+ "aglioni": {
+  "name": "Aglioni",
+  "blazon": "Trinciato d'oro e d'azzurro",
+  "ceramelli": "28",
+  "group": 195,
+  "draw": "bend2:o,b"
+ },
+ "albizzi": {
+  "name": "Albizzi",
+  "blazon": "Di nero, a due cerchi concentrici d'oro",
+  "ceramelli": "56",
+  "group": 205,
+  "draw": "f:n;c:ring:o:50,50,78;c:ring:o:50,50,42"
+ },
+ "alberti": {
+  "name": "Alberti",
+  "blazon": "D'azzurro, a quattro catene d'argento, moventi dai quattro angoli dello scudo e unite in cuore per un anello dello stesso",
+  "ceramelli": "43",
+  "group": 204,
+  "draw": "f:b;chains:a"
+ },
+ "alighieri": {
+  "name": "Alighieri",
+  "blazon": "Partito d'oro e di nero, alla fascia attraversante d'argento",
+  "ceramelli": "84",
+  "group": 743,
+  "draw": "pale2:o,n;fess:a"
+ },
+ "altoviti": {
+  "name": "Altoviti",
+  "blazon": "Di nero, al lupo rapace d'argento, talvolta armato e lampassato di rosso",
+  "ceramelli": "105",
+  "group": 210,
+  "draw": "f:n;c:wolfRampant:a:50,53,112"
+ },
+ "amidei": {
+  "name": "Amidei",
+  "blazon": "Fasciato di sei pezzi d'oro e di rosso",
+  "ceramelli": "127",
+  "group": 61,
+  "draw": "barry:6:o,r"
+ },
+ "amieri": {
+  "name": "Amieri",
+  "blazon": "D'oro (o di rosso), alla banda di vaio",
+  "ceramelli": "131",
+  "group": 71,
+  "draw": "f:o;bend:v:28"
+ },
+ "ardinghelli": {
+  "name": "Ardinghelli",
+  "blazon": "D'oro, alla croce losangata d'argento e di verde",
+  "ceramelli": "185",
+  "group": 185,
+  "draw": "f:o;crossloz:a,g"
+ },
+ "arrighi": {
+  "name": "Arrighi",
+  "blazon": "D'azzurro, a due pali d'argento; con il capo dello stesso, caricato di una branca di leone del campo, posta in fascia",
+  "ceramelli": "206",
+  "group": 954,
+  "draw": "f:b;pales:2:a;chief:a;c:paw:b:50,19,56"
+ },
+ "arrigucci": {
+  "name": "Arrigucci",
+  "blazon": "Fasciato ondato d'argento e d'azzurro",
+  "ceramelli": "218",
+  "group": 530,
+  "draw": "barrywavy:6:a,b"
+ },
+ "bacherelli": {
+  "name": "Bacherelli",
+  "blazon": "D'azzurro (o di nero), alla fascia di losanghe accollate d'oro",
+  "ceramelli": "528",
+  "group": 642,
+  "draw": "f:b;fessloz:o"
+ },
+ "bardi": {
+  "name": "Bardi",
+  "blazon": "D'oro, alla banda di losanghe accollate di rosso",
+  "ceramelli": "389",
+  "group": 533,
+  "draw": "f:o;bendloz:r"
+ },
+ "beccannugi": {
+  "name": "Beccannugi",
+  "blazon": "D'azzurro, seminato di speronelle (o stelle a otto punte) d'oro, al leopardo illeonito attraversante dello stesso",
+  "ceramelli": "485",
+  "group": 235,
+  "draw": "f:b;sem:mullet8:o:11;c:lionRampant:o:50,54,104",
+  "note": "The description has a leopard standing like a lion (its face to the viewer); the drawing shows it in profile."
+ },
+ "bordoni": {
+  "name": "Bordoni",
+  "blazon": "D'argento, al lupo rapace d'azzurro, tenente in palo un bordone d'oro",
+  "ceramelli": "889",
+  "group": 248,
+  "draw": "f:a;c:wolfRampant:b:42,54,96;c:staff:o:80,54,92"
+ },
+ "bostichi": {
+  "name": "Bostichi",
+  "blazon": "Di rosso, a tre spade (o pugnali) d'oro, poste in banda basse e ordinate l'una sull'altra; con il capo d'oro",
+  "ceramelli": "927",
+  "group": 534,
+  "draw": "f:r;c:sword:o:36,86,62,134;c:sword:o:51,72,62,134;c:sword:o:66,58,62,134;chief:o",
+  "note": "The swords point down."
+ },
+ "botte": {
+  "name": "Botte",
+  "blazon": "Losangato di nero e d'argento, ciascuna losanga del secondo caricata di un anelletto del primo",
+  "ceramelli": "935",
+  "group": 545,
+  "draw": "lozring:n,a"
+ },
+ "brunelleschi": {
+  "name": "Brunelleschi",
+  "blazon": "D'oro, alla fascia d'azzurro (o di nero)",
+  "ceramelli": "1005",
+  "group": 535,
+  "draw": "f:o;fess:b"
+ },
+ "buondelmonti": {
+  "name": "Buondelmonti",
+  "blazon": "Troncato d'azzurro e d'argento",
+  "ceramelli": "827",
+  "group": 537,
+  "draw": "fess2:b,a"
+ },
+ "canigiani": {
+  "name": "Canigiani",
+  "blazon": "D'argento, al crescente montante d'azzurro",
+  "ceramelli": "1166",
+  "group": 271,
+  "draw": "f:a;c:crescent:b:50,50,58"
+ },
+ "cavalcanti": {
+  "name": "Cavalcanti",
+  "blazon": "Di rosso, a sei gigli d'argento, 3.2.1",
+  "ceramelli": "1347",
+  "group": 540,
+  "draw": "f:r;321:fleurDeLis:a:44"
+ },
+ "cerchi": {
+  "name": "Cerchi",
+  "blazon": "D'azzurro, a tre anelletti d'oro, legati di rosso, 2.1",
+  "ceramelli": "1426",
+  "group": 541,
+  "draw": "f:b;21:gemring:o:36"
+ },
+ "cerretani": {
+  "name": "Cerretani",
+  "blazon": "D'oro, all'albero di cerro sradicato al naturale",
+  "ceramelli": "1435",
+  "group": 257,
+  "draw": "f:o;c:tree:p:50,54,104",
+  "note": "The tree is a Turkey oak (cerro), a play on the name."
+ },
+ "compagni": {
+  "name": "Compagni",
+  "blazon": "D'oro, alla banda di nero",
+  "ceramelli": "1613",
+  "group": 285,
+  "draw": "f:o;bend:n"
+ },
+ "corbizi": {
+  "name": "Corbizi",
+  "blazon": "Partito cuneato a punte lunghe d'oro e di rosso",
+  "ceramelli": "1648",
+  "group": 546,
+  "draw": "teeth:o,r"
+ },
+ "della-bella": {
+  "name": "Della Bella",
+  "blazon": "D'argento, a tre pali di rosso, con la bordura d'oro",
+  "ceramelli": "505",
+  "group": 612,
+  "draw": "f:a;pales:3:r;bord:o"
+ },
+ "donati": {
+  "name": "Donati",
+  "blazon": "Troncato di rosso e d'argento",
+  "ceramelli": "1784",
+  "group": 551,
+  "draw": "fess2:r,a"
+ },
+ "falconieri": {
+  "name": "Falconieri",
+  "blazon": "Di rosso, alla scala di tre pioli, scaccata di due file d'azzurro e d'argento",
+  "ceramelli": "",
+  "group": 648,
+  "draw": "f:r;ladder:b,a"
+ },
+ "fifanti": {
+  "name": "Fifanti",
+  "blazon": "Di rosso, alla ruota d'argento",
+  "ceramelli": "2016",
+  "group": 552,
+  "draw": "f:r;c:wheel:a:50,50,92"
+ },
+ "frescobaldi": {
+  "name": "Frescobaldi",
+  "blazon": "Troncato d'oro e di rosso, a tre rocchi di scacchiere d'argento, 2.1, nel secondo",
+  "ceramelli": "2149",
+  "group": 558,
+  "draw": "fess2:o,r;c:rook:a:29,70,25;c:rook:a:71,70,25;c:rook:a:50,97,25"
+ },
+ "galigai": {
+  "name": "Galigai",
+  "blazon": "D'oro, a quattro catene d'azzurro uscenti dai quattro angoli dello scudo e unite in cuore da un anello dello stesso",
+  "ceramelli": "2196",
+  "group": 560,
+  "draw": "f:o;chains:b"
+ },
+ "gherardini": {
+  "name": "Gherardini",
+  "blazon": "Di rosso, a tre fasce di vaio",
+  "ceramelli": "2298",
+  "group": 1008,
+  "draw": "f:r;bars:3:v"
+ },
+ "giandonati": {
+  "name": "Giandonati",
+  "blazon": "Troncato d'argento e di rosso",
+  "ceramelli": "2339",
+  "group": 565,
+  "draw": "fess2:a,r"
+ },
+ "gianfigliazzi": {
+  "name": "Gianfigliazzi",
+  "blazon": "D'oro, al leone d'azzurro, lampassato e armato di rosso",
+  "ceramelli": "2341",
+  "group": 568,
+  "draw": "f:o;c:lionRampant:b:50,53,112"
+ },
+ "girolami": {
+  "name": "Girolami",
+  "blazon": "Troncato ondato d'argento e di rosso",
+  "ceramelli": "2405",
+  "group": 372,
+  "draw": "fesswavy:a,r"
+ },
+ "guadagni": {
+  "name": "Guadagni",
+  "blazon": "Di rosso, alla croce spinata d'oro",
+  "ceramelli": "2509",
+  "group": 378,
+  "draw": "f:r;crossthorn:o"
+ },
+ "lamberti": {
+  "name": "Lamberti",
+  "blazon": "D'azzurro, a sei palle d'oro, 3.2.1 (oppure ordinate in cinta)",
+  "ceramelli": "2645",
+  "group": 1410,
+  "draw": "f:b;321:ball:o:20"
+ },
+ "lupicini": {
+  "name": "Lupicini",
+  "blazon": "Di rosso al lupo rapace d’argento",
+  "ceramelli": "2843",
+  "group": 708,
+  "draw": "f:r;c:wolfRampant:a:50,53,112"
+ },
+ "macci": {
+  "name": "Macci",
+  "blazon": "Di rosso, seminato di gigli d'argento",
+  "ceramelli": "2857",
+  "group": 403,
+  "draw": "f:r;sem:fleurDeLis:a:27"
+ },
+ "magalotti": {
+  "name": "Magalotti",
+  "blazon": "Fasciato di sei pezzi d'oro e di nero",
+  "ceramelli": "2879",
+  "group": 623,
+  "draw": "barry:6:o,n"
+ },
+ "malispini": {
+  "name": "Malispini",
+  "blazon": "D'oro, all'aquila dal volo abbassato di nero",
+  "ceramelli": "2912",
+  "group": 574,
+  "draw": "f:o;c:eagle:n:50,52,108"
+ },
+ "manieri": {
+  "name": "Manieri",
+  "blazon": "Di rosso, all'aquila dal volo abbassato d'argento",
+  "ceramelli": "2948",
+  "group": 575,
+  "draw": "f:r;c:eagle:a:50,52,108"
+ },
+ "mannelli": {
+  "name": "Mannelli",
+  "blazon": "Di rosso, a tre spade basse d'argento poste in banda e ordinate in sbarra",
+  "ceramelli": "2952",
+  "group": 576,
+  "draw": "f:r;c:sword:a:34,70,78,134;c:sword:a:51,54,78,134;c:sword:a:68,38,78,134"
+ },
+ "manovelli": {
+  "name": "Manovelli",
+  "blazon": "D'oro, al capo di rosso caricato di tre stelle a otto punte del campo, ordinate nel senso della pezza",
+  "ceramelli": "2970",
+  "group": 275,
+  "draw": "f:o;chief:r;c:mullet8:o:22,19,23;c:mullet8:o:50,19,23;c:mullet8:o:78,19,23"
+ },
+ "medici": {
+  "name": "Medici",
+  "blazon": "D'oro, palle di rosso",
+  "ceramelli": "3130",
+  "group": 175,
+  "draw": "f:o;pearls:r",
+  "note": "The number and order of the balls varied; eight are drawn here."
+ },
+ "migliorelli": {
+  "name": "Migliorelli",
+  "blazon": "Trinciato d'oro e d'azzurro, al toro passante (o coricato) di rosso nel primo, e alla banda d'argento bordata di rosso (oppure superiormente d'azzurro e inferiormente di rosso) passata sulla trinciatura, e caricata di tre mazze d'arme (o clave) d'azzurro (o d'oro), poste nel senso della pezza",
+  "ceramelli": "3187",
+  "group": 582,
+  "draw": "bend2:o,b;c:bullPassant:r:70,26,58;bend:r:32;bend:a:25;c:mace:b:24,30,19,-46;c:mace:b:49,55,19,-46;c:mace:b:73,80,19,-46"
+ },
+ "minerbetti": {
+  "name": "Minerbetti",
+  "blazon": "Di rosso, a tre spade basse appuntate d'argento, guarnite d'oro",
+  "ceramelli": "3204",
+  "group": 427,
+  "draw": "f:r;c:sword:a:28,50,104,160;c:sword:a:72,50,104,200;c:sword:a:50,48,104,180"
+ },
+ "mozzi": {
+  "name": "Mozzi",
+  "blazon": "Di rosso, alla croce di Tolosa d'oro",
+  "ceramelli": "3319",
+  "group": 583,
+  "draw": "f:r;c:crossOccitan:o:50,52,96"
+ },
+ "orlandini": {
+  "name": "Orlandini",
+  "blazon": "Losangato d'azzurro e d'oro, al capo del secondo",
+  "ceramelli": "3479",
+  "group": 423,
+  "draw": "loz:b,o;chief:o"
+ },
+ "pazzi": {
+  "name": "Pazzi",
+  "blazon": "D'azzurro, a due delfini d'oro guizzanti in palo addossati, posti in mezzo a cinque crocette fioronate e talvolta pieficcate dello stesso, 1.3.1",
+  "ceramelli": "3647",
+  "group": 588,
+  "draw": "f:b;c:dolphin:o:34,51,54;c:dolphin!f:o:66,51,54;c:crosslet:o:50,14,12;c:crosslet:o:13,40,12;c:crosslet:o:50,51,12;c:crosslet:o:87,40,12;c:crosslet:o:50,95,12",
+  "note": "The small crosses are flowered in the description."
+ },
+ "peruzzi": {
+  "name": "Peruzzi",
+  "blazon": "D'azzurro, a sei pere d'oro, picciolate e fogliate di due pezzi di verde, 3.2.1",
+  "ceramelli": "3696",
+  "group": 445,
+  "draw": "f:b;321:pear:o:38",
+  "note": "The leaves are green."
+ },
+ "pitti": {
+  "name": "Pitti",
+  "blazon": "Fasciato ondato di nero e d'argento",
+  "ceramelli": "3803",
+  "group": 451,
+  "draw": "barrywavy:6:n,a"
+ },
+ "pulci": {
+  "name": "Pulci",
+  "blazon": "Palato d'argento e di rosso",
+  "ceramelli": "3889",
+  "group": 564,
+  "draw": "paly:6:a,r"
+ },
+ "quaratesi": {
+  "name": "Quaratesi",
+  "blazon": "Troncato d'azzurro e d'oro, all'aquila dal volo abbassato d'argento nel primo, sostenuta dalla partizione",
+  "ceramelli": "3899",
+  "group": 457,
+  "draw": "fess2:b,o;c:eagle:a:50,30,56"
+ },
+ "raffacani": {
+  "name": "Raffacani",
+  "blazon": "Di rosso, al cane rampante d'argento, collarinato d'oro",
+  "ceramelli": "",
+  "group": 458,
+  "draw": "f:r;c:greyhoundRampant:a:50,53,112"
+ },
+ "ricci": {
+  "name": "Ricci",
+  "blazon": "D'azzurro, a tre ricci passanti d'oro, 2.1",
+  "ceramelli": "3964",
+  "group": 464,
+  "draw": "f:b;21:hedgehog:o:48"
+ },
+ "ridolfi": {
+  "name": "Ridolfi",
+  "blazon": "D'argento, alla croce di Sant'Andrea d'azzurro, e al lambello a cinque (o tre) pendenti attraversante di rosso, posto in capo",
+  "ceramelli": "3992",
+  "group": 903,
+  "draw": "f:a;saltire:b;c:label:r:50,17,62"
+ },
+ "ristori": {
+  "name": "Ristori",
+  "blazon": "Troncato merlato d'oro e di rosso",
+  "ceramelli": "4036",
+  "group": 679,
+  "draw": "fessemb:o,r"
+ },
+ "rossi": {
+  "name": "Rossi",
+  "blazon": "Di rosso pieno",
+  "ceramelli": "4092",
+  "group": 590,
+  "draw": "f:r"
+ },
+ "rucellai": {
+  "name": "Rucellai",
+  "blazon": "Fasciato increspato (o burellato increspato) d'azzurro e d'oro",
+  "ceramelli": "",
+  "group": 7,
+  "draw": "barryind:8:b,o"
+ },
+ "ruffoli": {
+  "name": "Ruffoli",
+  "blazon": "D'azzurro, alla banda d'oro, accompagnata da tre stelle a otto punte dello stesso, 2.1",
+  "ceramelli": "4137",
+  "group": 720,
+  "draw": "f:b;bend:o;c:mullet8:o:58,17,22;c:mullet8:o:83,42,22;c:mullet8:o:27,72,22"
+ },
+ "rustichelli": {
+  "name": "Rustichelli",
+  "blazon": "Scaccato d'argento e d'azzurro, alla banda diminuita attraversante d'oro",
+  "ceramelli": "4146",
+  "group": 479,
+  "draw": "cheq:a,b;bend:o:13"
+ },
+ "sacchetti": {
+  "name": "Sacchetti",
+  "blazon": "D'argento, a tre bande di nero",
+  "ceramelli": "4158",
+  "group": 591,
+  "draw": "f:a;bends:3:n"
+ },
+ "salterelli": {
+  "name": "Salterelli",
+  "blazon": "Di rosso, alla rotella d'azzurro, bordata d'oro e caricata di un monte di sei cime d'oro, cimato da una croce latina dello stesso",
+  "ceramelli": "4181",
+  "group": 722,
+  "draw": "f:r;c:ball:o:50,50,74;c:ball:b:50,50,64;c:mount:o:50,58,32;c:crosslet:o:50,32,19"
+ },
+ "sassetti": {
+  "name": "Sassetti",
+  "blazon": "D'argento, alla banda d'azzurro bordata d'oro",
+  "ceramelli": "4270",
+  "group": 486,
+  "draw": "f:a;bend:o:34;bend:b:23"
+ },
+ "scali": {
+  "name": "Scali",
+  "blazon": "D'azzurro, alla scala di tre pioli d'oro",
+  "ceramelli": "4285",
+  "group": 529,
+  "draw": "f:b;ladder:o",
+  "note": "A ladder (scala), a play on the name."
+ },
+ "scolari": {
+  "name": "Scolari",
+  "blazon": "D'oro, a tre bande d'azzurro (o di nero)",
+  "ceramelli": "4314",
+  "group": 507,
+  "draw": "f:o;bends:3:b"
+ },
+ "soldanieri": {
+  "name": "Soldanieri",
+  "blazon": "Di vaio, alla bordura composta d'oro e d'azzurro (oppure d'oro e di verde)",
+  "ceramelli": "4435",
+  "group": 128,
+  "draw": "f:v;bord:o,b"
+ },
+ "spini": {
+  "name": "Spini",
+  "blazon": "Fasciato ondato d'oro e di rosso",
+  "ceramelli": "4478",
+  "group": 425,
+  "draw": "barrywavy:6:o,r"
+ },
+ "strozzi": {
+  "name": "Strozzi",
+  "blazon": "D'oro, alla fascia di rosso caricata di tre crescenti volti in banda d'argento",
+  "ceramelli": "4515",
+  "group": 495,
+  "draw": "f:o;fess:r;c:crescent:a:21,55.5,20,-45;c:crescent:a:50,55.5,20,-45;c:crescent:a:79,55.5,20,-45",
+  "note": "Three crescents (half-moons)."
+ },
+ "tedaldi": {
+  "name": "Tedaldi",
+  "blazon": "D'oro, a quattro palle d'azzurro, 2.2",
+  "ceramelli": "4584",
+  "group": 501,
+  "draw": "f:o;22:ball:b:26"
+ },
+ "tornaquinci": {
+  "name": "Tornaquinci",
+  "blazon": "Inquartato d'oro e di verde",
+  "ceramelli": "4660",
+  "group": 681,
+  "draw": "quart:o,g,g,o"
+ },
+ "tosinghi": {
+  "name": "Tosinghi",
+  "blazon": "D'oro, al leone di nero seminato di crescenti del campo, e caricato dello scudetto rotondo del Popolo fiorentino",
+  "ceramelli": "4688",
+  "group": 676,
+  "draw": "f:o;c:lionRampant:n:50,53,112;c:crescent:o:47,50,9;c:crescent:o:55,60,9;c:crescent:o:40,57,8;c:crescent:o:58,74,8;c:crescent:o:33,29,7;c:crescent:o:29,66,7;c:crescent:o:51,96,7;c:people:a:50,34,16",
+  "note": "The round shield on the lion is that of the People of Florence."
+ },
+ "uberti": {
+  "name": "Uberti",
+  "blazon": "Partito: nel 1° d'oro all'aquila di nero uscente dalla partizione; nel 2° scaccato d'oro e d'azzurro",
+  "ceramelli": "4737",
+  "group": 596,
+  "draw": "f:o;demieagle:n;cheq:o,b:half"
+ },
+ "velluto": {
+  "name": "Velluto",
+  "blazon": "Troncato d'oro e di rosso, a tre anelletti del primo nel secondo, 2.1",
+  "ceramelli": "4827",
+  "group": 516,
+  "draw": "fess2:o,r;c:ring:o:32,70,22;c:ring:o:68,70,22;c:ring:o:50,94,22"
+ }
+}
