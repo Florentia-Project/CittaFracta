@@ -33,7 +33,7 @@ export const LivingCard: React.FC = () => {
   const [step, setStep] = useState(START), [view, setView] = useState<View>('parties'), [pick, setPick] = useState<Pick>(null), [playing, setPlaying] = useState(false);
   const [base, setBase] = useState<Base>('old'), [curtain, setCurtain] = useState(.5), [open, setOpen] = useState(calm), [touched, setTouched] = useState(false);
   const [show, setShow] = useState<Show>(SHOW_DEFAULT), [filters, setFilters] = useState(false), [seek, setSeek] = useState(false), [back, setBack] = useState(false), [walking, setWalking] = useState(false);
-  const cur = STEPS[step], prev = useRef(step), upright = useUpright(), [part, setPart] = useState<ColumnKey | null>(null), [tree, setTree] = useState<string | null>(null), shut = useCallback(() => setTree(null), []), [source, setSource] = useState<string | null>(null), closeBook = useCallback(() => setSource(null), []);
+  const cur = STEPS[step], prev = useRef(step), upright = useUpright(), [part, setPart] = useState<ColumnKey | null>(null), [tree, setTree] = useState<{ id: string; at?: number; from?: string } | null>(null), shut = useCallback(() => setTree(null), []), [source, setSource] = useState<string | null>(null), closeBook = useCallback(() => setSource(null), []);
 
   useEffect(() => {
     if (!host.current) return; let gone = false; const el = host.current;
@@ -116,8 +116,8 @@ export const LivingCard: React.FC = () => {
           </div>}
         </footer>
         <Filters upright={upright} open={filters} view={view} show={show} onShow={setShow} onClose={() => setFilters(false)} onSources={() => { setFilters(false); openBook(''); }} />
-        <Panel upright={upright} show={show} onShow={setShow} pick={pick} year={cur.year} arms={ARMS} onTree={id => { setPlaying(false); setTree(id); }} onPick={setPick} onYear={toYear} onStep={i => { setPlaying(false); setStep(i); }} />
-        {tree && TREES[tree] && <TreePage id={tree} year={cur.year} upright={upright} onClose={shut} onPick={setPick} />}
+        <Panel upright={upright} show={show} onShow={setShow} pick={pick} year={cur.year} arms={ARMS} onTree={id => { setPlaying(false); setTree({ id }); }} onPick={setPick} onYear={toYear} onStep={i => { setPlaying(false); setStep(i); }} />
+        {tree && TREES[tree.id] && <TreePage key={`${tree.id} ${tree.at}`} {...tree} onTree={(id, at, from) => setTree({ id, at, from })} year={cur.year} upright={upright} onClose={shut} onPick={setPick} />}
         {source !== null && <SourcesPage at={source} onClose={closeBook} />}
       </div>
       <Roll side="l" turn={step} /><Roll side="r" turn={step} />

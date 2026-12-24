@@ -15,7 +15,7 @@ Città Fracta follows the families of medieval Florence year by year: which part
 
 - **Move through time** with the arrows, the play button or the year line at the bottom.
 - **Press a family** to read its note: its party over the years, its house, its people, its ties, and the footnotes for each.
-- **See its coat of arms and open its family tree** from the same note. In the tree, press a person for his or her years, offices and marriage.
+- **See its coat of arms and open its family tree** from the same note. In the tree, press a person for his or her years, offices and marriage. Two gold rings mark a marriage into another family: press them to go to the husband or wife in that family's tree.
 - **Press a sesto** (one of the six districts) to see who lived there and how the district was tied to the others.
 - **Filter** by party, class or kind of tie, and search for a family by name.
 
@@ -33,6 +33,7 @@ Città Fracta follows the families of medieval Florence year by year: which part
 
 - A place on the map is marked **exact** (a known building) or **approximate** (a parish, a square or a street). A family without a known house is listed without a pin; nothing is guessed.
 - A date the source does not give exactly is shown as "about".
+- In a family tree, years are those on record. "About" marks a year reckoned from the family, at 32 years to a generation.
 - A tie counts from the year in which a source first shows it.
 - Chroniclers were not neutral. Dino Compagni was a White Guelph and took part in what he describes; read his judgements as his.
 
@@ -46,7 +47,7 @@ The full bibliography is on the site: press **Sources**, or any citation in a no
 
 **Studies.** Jacopo Bruttini, Guido Carocci, Robert Davidsohn, Silvia Diacciati, Enrico Faini, Edwin S. Hunt, Carol Lansing, John M. Najemy, Claudio Paolini, Simone Luigi Peruzzi, Sergio Tognetti and Andrea Zorzi.
 
-**Family trees and coats of arms.** *Digital Sepoltuario*, ed. Anne Leader, Institute for Advanced Technology in the Humanities, University of Virginia, https://sepoltuario.iath.virginia.edu. Its descriptions of the arms follow the Raccolta Ceramelli Papiani, Archivio di Stato di Firenze. The shields were drawn for this project. The animals, tree, wheel, keys, pear and swords inside them come from WappenWiki through Armoria and keep their licence, CC BY-NC-SA 3.0. See `tools/charges/CREDITS.md`.
+**Family trees and coats of arms.** Most people come from the *Digital Sepoltuario*, ed. Anne Leader, Institute for Advanced Technology in the Humanities, University of Virginia, https://sepoltuario.iath.virginia.edu. Others, and many of the years, come from the lists of priors, the chronicles and this project's own research; the note on each person says which. The Sepoltuario's descriptions of the arms follow the Raccolta Ceramelli Papiani, Archivio di Stato di Firenze. The shields were drawn for this project. The animals, tree, wheel, keys, pear and swords inside them come from WappenWiki through Armoria and keep their licence, CC BY-NC-SA 3.0. See `tools/charges/CREDITS.md`.
 
 **Maps.** Stefano Buonsignori, 1584: image Harvard Map Collection, placed on the modern map by Colin Rose. Satellite image: Esri World Imagery. Coordinates: Google Maps and © OpenStreetMap contributors.
 

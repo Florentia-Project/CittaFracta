@@ -17,3 +17,10 @@ test('the city opens with both maps', async ({ page }) => {
   await page.getByRole('button', { name: 'The city' }).click();
   for (const name of ['1584', 'Today', 'Both']) await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
 });
+
+test('a marriage leads from one family tree to the other', async ({ page }) => {
+  await page.getByRole('combobox', { name: 'Find a family' }).fill('bardi'); await page.getByRole('option', { name: 'Bardi', exact: true }).click();
+  await page.getByRole('button', { name: 'Open the family tree of the Bardi' }).click(); await expect(page.getByRole('heading', { name: 'The Bardi' })).toBeVisible();
+  await page.locator('.cf-wed').getByRole('button', { name: /Acciaiuoli/ }).click(); await page.locator('.kin.wed .w').first().click();
+  await expect(page.getByRole('heading', { name: 'The Acciaiuoli' })).toBeVisible(); await expect(page.getByRole('button', { name: 'Back to the Bardi' })).toBeVisible();
+});
