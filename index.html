@@ -1,72 +1,14 @@
-
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CITTA·FRACTA — Analisi Storica</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Primary fonts (Modern mode) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=MedievalSharp&display=swap" rel="stylesheet">
-    <!-- Additional fonts for Scriptorio historical mode -->
-    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              serif: ['Cormorant Garamond', 'serif'],
-              display: ['Cinzel', 'serif'],
-              label: ['Cinzel', 'serif'],
-              body: ['Crimson Pro', 'serif'],
-              medieval: ['MedievalSharp', 'cursive'],
-            },
-            colors: {
-              // Exact matches from reference style (Languages map & Timeline)
-              'parchment': '#F3EDE2', // The main background beige
-              'parchment-mid': '#EDE0BF', // Panel dividers
-              'parchment-dark': '#E6DCCF', // Slightly darker for headers/cards
-              'parchment-deep': '#D9C9A3', // Ruled line color, borders
-              'ink': '#332D28', // The primary dark text color (Charcoal brown)
-              'ink-light': '#6B665F', // Muted text
-              'ink-faded': '#5C4033', // Iron gall brown — secondary/disabled text
-              'earth-brown': '#8B5E3C', // Timeline accents
-              'earth-orange': '#C17C59', // Accent for highlights
-              'earth-green': '#7D8471', // Muted green accent
-              'rubric': '#8B1A1A', // Rubrication red — headings, active states
-              'rubric-light': '#C0392B', // Brighter red — hover states
-            }
-          }
-        }
-      }
-    </script>
-  <script type="importmap">
-{
-  "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3"
-  }
-}
-</script>
-<style>
-  html, body, #root {
-    height: 100%;
-    margin: 0;
-    overflow: hidden;
-  }
-  /* Grainy texture overlay to simulate paper */
-  .paper-texture {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
-    pointer-events: none;
-  }
-</style>
-<link rel="stylesheet" href="/index.css">
-</head>
-  <body class="bg-parchment text-ink h-full">
-    <div id="root" class="h-full"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <meta name="theme-color" content="#150e08" />
+    <title>Città Fracta: the families of Florence</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e4cf9d' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2322150b' d='M18 0l-6 9 6 6-7 8 5 9 3-9-3-2 7-7-6-5 5-9z'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

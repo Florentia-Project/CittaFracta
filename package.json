@@ -1,31 +1,30 @@
 {
-  "name": "florentia-fracta",
+  "name": "citta-fracta",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "playwright test"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.2.2",
-    "@types/leaflet": "^1.9.21",
-    "@types/papaparse": "^5.5.2",
-    "animejs": "^4.3.6",
+    "@fontsource/fondamento": "^5.3.1",
+    "@fontsource/im-fell-great-primer": "^5.3.1",
     "leaflet": "^1.9.4",
-    "lucide-react": "^0.562.0",
-    "papaparse": "^5.5.3",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "react-leaflet": "^5.0.0"
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "@types/animejs": "^3.1.13",
+    "@types/leaflet": "^1.9.21",
     "@types/node": "^22.14.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.0.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.3.4"
   }
 }

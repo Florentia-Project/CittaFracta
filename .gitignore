@@ -1,31 +1,39 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
+# Installed and built files
 node_modules
 dist
-dist-ssr
-*.local
+preview-dist
+*.log
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Playwright
+# Tests
 /test-results/
 /playwright-report/
 /blob-report/
-/playwright/.cache/
-/playwright/.auth/
+/playwright/
+
+# Editors and systems
+.vs/
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.wsuo
+*.sqlite
+
+# Private: keys, research files, working notes. These stay on the author's computer.
+.env*
+*.local
+*.xlsx
+*.xls
+*.docx
+*.pdf
+*.csv
+docs/
+notes/
+scripts/
+CLAUDE.md
+STATUS.md
+Backup *
+
+# Offline preview and its map pictures
+Citta Fracta preview.html
+features/living-card/art/still-*.webp
